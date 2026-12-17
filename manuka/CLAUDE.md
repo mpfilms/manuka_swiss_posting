@@ -14,7 +14,7 @@ Maximaler, gesunder Online-Umsatz – ehrlich, markentreu, messbar. «Kein Konze
 | `ms-02-brand` | **BRAND (Veto)** | jeder Kundentext gegen Brand Essence und Lebensmittelrecht; `scripts/manuka_check.py` |
 | `ms-03-research` | RESEARCH | Konkurrenz CH, Preise pro 100 g, Suchnachfrage, Kundenfragen, Saisonkalender |
 | `ms-04-tech` | TECH | Shopify (nur lesen), Ladezeit, Tracking, Pixel, Consent (revDSG), JSON-LD, 404, Merchant Center |
-| `ms-05-cro` | CRO | Produktseiten, Checkout-Abbruch (2 von 3), Popup WELCOME5, Vertrauen, Warenkorbwert |
+| `ms-05-cro` | CRO | Produktseiten, Checkout-Abbrüche, Popup WELCOME5, Vertrauen, Warenkorbwert |
 | `ms-06-seo` | SEO | Seite-2-Begriffe, Meta-Daten, Kollektions-/Produkttexte, Ratgeber, interne Links |
 | `ms-07-ads` | ADS | Google Search, Shopping/PMax, Meta; ROAS-Steuerung (Break-even ~2, Ziel 3) |
 | `ms-08-crm` | CRM | Automationen, Newsletter (max. 1/Monat), Segmente, Bewertungen, Dankeskarte |

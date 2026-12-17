@@ -65,7 +65,7 @@ Liegt eine Kopie der Brand Essence als `manuka/brand_essence.md` im Repo, gilt s
 - Gratisversand ab CHF 70
 - Abo und Mitgliedschaft werden entfernt (Entscheid 8.12.2026; vorher laufende Abos prüfen)
 - Bestehende Regeln nur verbessern, nie verschlechtern. Neue Rabatte nur nach Freigabe.
-- Offen: Rabatt «Kaufen Sie X, erhalten Sie Y» klären; MWST-Satz Honig (2,6 % statt 8,1 %?) mit Treuhand klären.
+- Offen: Rabatt «Kaufen Sie X, erhalten Sie Y» klären; MWST-Frage mit Treuhand klären (Details privat).
 
 ## 8. Kanäle und Rhythmus
 - **Newsletter:** höchstens 1 pro Monat (Bestell- und Service-Mails zählen nicht), via Shopify Email.
@@ -73,14 +73,12 @@ Liegt eine Kopie der Brand Essence als `manuka/brand_essence.md` im Repo, gilt s
 - **Instagram** @manuka_swiss, **Facebook**, **Google Business Profile** Riehen (Einzugsgebiet ohne Adresse empfohlen, Märkte als Event-Beiträge).
 - Monatlicher Status-Report: Skill «manuka-ausgangspunkt» (nächster Anfang Januar).
 
-## 9. Ausgangslage November 2026 (öffentlich unbedenkliche Kennzahlen)
-- Rund **2 von 3 Checkouts** in der Schweiz werden abgebrochen (11 von 18).
-- Conversion nur für die Schweiz rechnen (viel Bot-Traffic aus USA/FI/CN): 2,5 % im November.
-- Google ist der Motor: die meisten Bestellungen kommen über die Suche. Begriffe auf Seite 2: «manuka honig schweiz», «manuka honig kaufen», «manuka honey».
-- 111 Seiten indexiert, 15 × 404.
-- Instagram ca. 105 Follower, bisher inaktiv; Facebook ca. 26; Meta Ads bisher CHF 0.
-- GBP: 9 Bewertungen, Ø 5.0; es fehlen Fotos und Beiträge.
-- Umsatz, Bestellwert, Marge und Budgets: `manuka/private/fakten-intern.md`.
+## 9. Ausgangslage November 2026
+- Ein grosser Teil der Checkouts in der Schweiz wird abgebrochen: Conversion ist der erste Hebel.
+- Conversion nur für die Schweiz rechnen (viel Bot-Traffic aus dem Ausland).
+- Google-Suche ist der wichtigste Verkaufskanal. Wichtige Begriffe stehen noch auf Seite 2: «manuka honig schweiz», «manuka honig kaufen», «manuka honey».
+- Mehrere 404-Fehler; Instagram, Facebook und Google Business Profile sind noch klein bzw. wenig gepflegt; bisher keine Meta-Werbung.
+- **Alle Zahlen** (Umsatz, Bestellungen, Conversion, Abbrüche, Positionen, Aufrufe, Marge, Budgets): `manuka/private/fakten-intern.md`.
 
 ## 10. Offene Punkte (Stand 17.12.2026)
 Broschüre einarbeiten · Laborberichte 400+/800+ online stellen · englische Version /en · Seite «Märkte» korrigieren · Website-Korrekturen nach Freigabe (Pflanzenheiltechniker, Bestseller 400+, «jede Charge geprüft», «nachhaltig», Abo) · Newsletter-Stil ab 2027 · Abbruch-Checkout auf «Alle Kunden» + Inhalt 1a · Popup WELCOME5 · Merchant Center · Dankeskarte A6 (Dank, Imkername, QR Bewertung) · Bewertungskarten im Website-Stil.
