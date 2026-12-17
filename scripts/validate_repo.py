@@ -29,11 +29,12 @@ def frontmatter(path):
     return fm, t[m.end():]
 
 
-# 11 getrennte Workflow-Agenten + Agent 12 (Hook-Scout, ausserhalb des Post-Workflows)
+# 11 getrennte Workflow-Agenten + Agent 12 (Hook-Scout), 13 (Positionierung) und 14 (Nischen-Radar), ausserhalb des Post-Workflows
 EXPECTED = {
     1: "strategist", 2: "hook-quote", 3: "script", 4: "audio-mood", 5: "art-director",
     6: "prompt-engineer", 7: "copywriter", 8: "seo-specialist", 9: "platform-optimizer",
     10: "quality-assurance", 11: "manychat-texter", 12: "hook-scout",
+    13: "positionierung", 14: "nischen-radar",
 }
 agent_names = []
 for n, slug in EXPECTED.items():
@@ -52,7 +53,46 @@ for n, slug in EXPECTED.items():
         err(f"{p.name}: tools fehlen (Rechte bewusst beschränken)")
     if f"Agent {n}" not in body and f"Agent {n} " not in fm.get("description", ""):
         err(f"{p.name}: nennt sich nicht 'Agent {n}'")
-extra = [p.name for p in (ROOT / ".claude" / "agents").glob("*.md") if p.stem not in agent_names]
+# Manuka-Swiss-Marketing: 11 Agenten ms-01 … ms-11 (eigene Regeln in manuka/regeln.md)
+MANUKA = {
+    1: "strategy", 2: "brand", 3: "research", 4: "tech", 5: "cro", 6: "seo",
+    7: "ads", 8: "crm", 9: "content-social", 10: "local", 11: "analytics",
+}
+manuka_names = []
+for n, slug in MANUKA.items():
+    name = f"ms-{n:02d}-{slug}"
+    p = ROOT / ".claude" / "agents" / f"{name}.md"
+    if not p.exists():
+        err(f"Manuka-Agent fehlt: {p.relative_to(ROOT)}")
+        continue
+    fm, body = frontmatter(p)
+    manuka_names.append(name)
+    if fm.get("name") != name:
+        err(f"{p.name}: name im Frontmatter ist {fm.get('name')!r}, erwartet {name!r}")
+    if len(fm.get("description", "")) < 40:
+        err(f"{p.name}: description fehlt/zu kurz")
+    tools = fm.get("tools", "")
+    if not tools:
+        err(f"{p.name}: tools fehlen (Rechte bewusst beschränken)")
+    for bad in ("graphql_mutation", "theme_", "execute_action", "upload", "publish", "create_"):
+        if bad in tools:
+            err(f"{p.name}: Schreib-Tool {bad!r} – Manuka-Agenten dürfen Shopify/Plattformen nur lesen")
+    if f"Agent {n} " not in body and f"Agent {n} " not in fm.get("description", ""):
+        err(f"{p.name}: nennt sich nicht 'Agent {n}'")
+    if "manuka/regeln.md" not in body:
+        err(f"{p.name}: verweist nicht auf manuka/regeln.md")
+for f in ("manuka/CLAUDE.md", "manuka/regeln.md", "manuka/private.example.md", "scripts/manuka_check.py"):
+    if not (ROOT / f).exists():
+        err(f"Manuka-Datei fehlt: {f}")
+if "manuka/private/" not in (ROOT / ".gitignore").read_text(encoding="utf-8"):
+    err(".gitignore schützt manuka/private/ nicht (Repo ist öffentlich)")
+mcm = (ROOT / "manuka" / "CLAUDE.md")
+if mcm.exists():
+    for name in manuka_names:
+        if name not in mcm.read_text(encoding="utf-8"):
+            err(f"manuka/CLAUDE.md verweist nicht auf {name}")
+
+extra = [p.name for p in (ROOT / ".claude" / "agents").glob("*.md") if p.stem not in agent_names + manuka_names]
 if extra:
     err(f"Unerwartete Agenten-Dateien: {extra}")
 
@@ -75,7 +115,7 @@ for must in ("start", "create-post", "content-plan", "quote-pack"):
 
 # Orchestrator ruft jeden Agenten auf (ausser 10 in der Tabelle, der separat steht)
 cp = skills.get("create-post", "")
-for name in [a for a in agent_names if a != "zr-12-hook-scout"]:  # Hook-Scout läuft separat
+for name in [a for a in agent_names if a not in ("zr-12-hook-scout", "zr-13-positionierung", "zr-14-nischen-radar")]:  # laufen separat
     if name not in cp:
         err(f"create-post verweist nicht auf {name}")
 
@@ -117,4 +157,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: 11 Agenten, {len(skills)} Skills, Formeln konsistent, Blacklist vollständig.")
+print(f"OK: 11 Agenten (+ {len(manuka_names)} Manuka-Agenten), {len(skills)} Skills, Formeln konsistent, Blacklist vollständig.")
