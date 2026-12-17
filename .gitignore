@@ -43,3 +43,6 @@ venv/
 *.log
 .vscode/
 .idea/
+
+# Manuka Swiss: interne Zahlen und Kontakte (Repo ist öffentlich)
+manuka/private/

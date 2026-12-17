@@ -2,6 +2,8 @@
 
 Dieses Repo automatisiert den 11-Agenten-Workflow für den Instagram-Account **@zeit.reichtum** (faceless Reels, Karussells, Stories für Mütter im Mental Load). Absenderin der DMs und Signatur: **Pamina**. Antworte immer auf Deutsch, in **Schweizer Schreibweise (immer „ss“, nie „ß“)** – im Chat wie im Content.
 
+> **Zwei Projekte in diesem Repo.** Alles zu **Manuka Swiss** (Honig-Shop, Marketing, Shopify, Ads, SEO, E-Mails) folgt ausschliesslich `manuka/CLAUDE.md` und `manuka/regeln.md` und nutzt die Agenten `ms-01-…` bis `ms-11-…`. Die folgenden @zeit.reichtum-Regeln gelten dafür nicht.
+
 @data/brand-dna.md
 
 ## So arbeitest du hier
